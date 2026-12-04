@@ -1,0 +1,11 @@
+services:
+  lower-shire:
+    build: .
+    ports: ["8501:8501"]
+    environment:
+      EE_PROJECT: ${EE_PROJECT:-}                       # your Earth Engine Cloud project id
+      EE_SERVICE_ACCOUNT_JSON: ${EE_SERVICE_ACCOUNT_JSON:-}   # full key JSON text (service account registered for Earth Engine)
+    volumes:
+      - lower_shire_data:/app/data
+volumes:
+  lower_shire_data:
